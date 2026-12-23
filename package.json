@@ -1,0 +1,28 @@
+{
+  "name": "wavecounter-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
+  "packageManager": "npm@11.17.0",
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"**/*.{js,mjs,cjs,css,html}\" package.json .prettierrc.json",
+    "format:check": "prettier --check \"**/*.{js,mjs,cjs,css,html}\" package.json .prettierrc.json",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "browser:install": "playwright install chromium --only-shell",
+    "audit": "npm audit --audit-level=low"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "vitest": "5.1.2"
+  }
+}

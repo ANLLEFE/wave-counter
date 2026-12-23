@@ -1,0 +1,206 @@
+.calibration-panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 4px solid var(--ink);
+  padding-block: var(--space-2);
+}
+.calibration-header,
+.calibration-meta,
+.calibration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+.calibration-header {
+  justify-content: space-between;
+  margin-block-end: var(--space-2);
+}
+.calibration-header h2,
+.calibration-meta p {
+  margin: 0;
+}
+.calibration-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.calibration-meta strong {
+  color: var(--ink);
+}
+.calibration-device-form {
+  margin-bottom: var(--space-2);
+}
+.calibration-device-form label {
+  display: block;
+  margin-block-end: var(--space-1);
+}
+.calibration-device-form input {
+  flex: 1 1 18rem;
+  max-width: 27rem;
+  min-width: 0;
+}
+.calibration-panel input:not([type="checkbox"]),
+.calibration-panel select,
+.calibration-panel button,
+.calibration-panel summary {
+  font: inherit;
+  min-height: var(--control-height);
+  padding: var(--space-1) 0.8rem;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+  border-radius: var(--radius);
+}
+.calibration-panel button {
+  color: var(--panel-text);
+  background: var(--ink);
+  font-weight: 700;
+}
+.calibration-panel button.calibration-secondary {
+  color: var(--ink);
+  background: var(--canvas);
+}
+.calibration-panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.calibration-panel :is(label, summary) {
+  font-weight: 650;
+}
+.calibration-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+.calibration-tools,
+.calibration-fields {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.calibration-fields {
+  margin-block: var(--space-1);
+}
+.calibration-fields > :is(input, select) {
+  max-width: 28rem;
+  width: 100%;
+}
+.calibration-check {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  gap: var(--space-1);
+}
+.calibration-check input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--ink);
+}
+.calibration-diagram {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 12rem;
+  background: var(--ink);
+}
+.calibration-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.camera-panel:not([data-state="live"]) .calibration-overlay {
+  visibility: hidden;
+}
+.calibration-mark {
+  stroke-width: 2.5;
+  fill: none;
+}
+.calibration-mark.roi {
+  stroke: var(--green);
+  fill: #9ad5a41c;
+}
+.calibration-mark.a {
+  stroke: var(--accent);
+}
+.calibration-mark.b {
+  stroke: var(--panel-text);
+}
+.calibration-mark.gesture_roi {
+  stroke: var(--rose);
+  stroke-dasharray: 6 4;
+  fill: #f4a8a12b;
+}
+.calibration-line-label {
+  fill: var(--panel-text);
+  stroke: var(--ink);
+  stroke-width: 4px;
+  paint-order: stroke fill;
+  font-weight: 750;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.calibration-handle {
+  cursor: grab;
+  pointer-events: all;
+  touch-action: none;
+  color: var(--panel-text);
+}
+.calibration-handle.roi {
+  color: var(--green);
+}
+.calibration-handle.a {
+  color: var(--accent);
+}
+.calibration-handle.gesture_roi {
+  color: var(--rose);
+}
+.calibration-dot {
+  fill: currentColor;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.calibration-hit {
+  fill: transparent;
+}
+.calibration-handle:is(.selected, :focus-visible) .calibration-dot {
+  stroke: var(--panel-text);
+  stroke-width: 3;
+}
+.calibration-directions {
+  font-weight: 650;
+  margin-block: var(--space-1);
+}
+.camera-calibration-shape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.camera-calibration-shape select {
+  min-height: var(--control-height);
+  padding-inline: var(--space-1);
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+.calibration-publish {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--space-2);
+  margin-top: var(--space-2);
+}
+#calibration-error {
+  border-inline-start: 4px solid var(--rose);
+  padding-inline-start: var(--space-1);
+}
+.access:has(.camera-panel[data-state="live"]:not([hidden]))
+  .calibration-panel[data-on-tablet]
+  .calibration-diagram {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .calibration-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 24%);
+  }
+}

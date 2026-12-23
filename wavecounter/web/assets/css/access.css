@@ -1,0 +1,118 @@
+.access {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+}
+.access a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+.access-intro h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+.access-intro p,
+.access-details dt {
+  color: var(--muted);
+}
+.access-content {
+  min-width: 0;
+  border-top: 4px solid var(--ink);
+  padding-top: var(--space-3);
+}
+.access-content form {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-3);
+}
+.access-content label {
+  font-weight: 650;
+}
+.access-content input,
+.access-content button {
+  min-height: var(--control-height);
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+.access-content input {
+  width: 100%;
+  margin-bottom: var(--space-1);
+  background: transparent;
+  color: var(--ink);
+}
+.access-content button {
+  color: var(--panel-text);
+  background: var(--ink);
+  font-weight: 700;
+}
+.access-content button.secondary {
+  color: var(--ink);
+  background: transparent;
+}
+.access-content button:hover:enabled {
+  box-shadow: inset 0 -3px var(--accent);
+}
+.access-content button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.access-status {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+}
+.access-status:empty {
+  margin: 0;
+}
+.access-status[data-error] {
+  color: var(--ink);
+  border-inline-start: 4px solid var(--rose);
+  padding-inline-start: var(--space-1);
+}
+.access-details {
+  display: grid;
+  gap: var(--space-1);
+}
+.access-details > div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 1fr) 2fr;
+  gap: var(--space-1);
+}
+.access-details dd {
+  margin: 0;
+}
+.access-id,
+.access-details dd,
+.issued code {
+  overflow-wrap: anywhere;
+}
+#device-admin,
+#selected-device {
+  border-top: 1px solid var(--rule);
+  margin-top: var(--space-4);
+  padding-top: var(--space-1);
+}
+.access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.issued {
+  border-inline-start: 4px solid var(--accent);
+  padding-inline-start: var(--space-2);
+}
+.issued code {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  user-select: all;
+}
+@media (min-width: 48rem) {
+  .access {
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+}

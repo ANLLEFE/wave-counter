@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WaveCounter</title>
+    <link rel="stylesheet" href="/assets/css/shell.css" />
+    <link rel="stylesheet" href="/assets/css/access.css" />
+    <link rel="stylesheet" href="/assets/css/camera.css" />
+    <link rel="stylesheet" href="/assets/css/calibration.css" />
+    <script type="module" src="/assets/js/access.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame header-inner">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>WaveCounter</a>
+        <div class="language">
+          <label for="language" data-i18n="language">Language</label>
+          <select id="language">
+            <option value="en" lang="en">English</option>
+            <option value="tr" lang="tr">Türkçe</option>
+          </select>
+        </div>
+      </div>
+    </header>
+    <main class="frame access" id="main" tabindex="-1">
+      <div class="access-intro">
+        <h1 id="access-title" tabindex="-1">WaveCounter</h1>
+        <p id="access-description"></p>
+        <a id="switch-access" hidden></a>
+        <noscript><p>Enable JavaScript to sign in or enroll a tablet.</p></noscript>
+      </div>
+      <section class="camera-panel" id="camera-panel" aria-labelledby="camera-heading" hidden>
+        <div class="camera-header">
+          <h2 id="camera-heading" data-camera-copy="heading">Camera preview</h2>
+          <p class="camera-status" id="camera-status" role="status">Camera off</p>
+        </div>
+        <div class="camera-view">
+          <video muted playsinline aria-labelledby="camera-heading"></video>
+          <svg id="camera-calibration-overlay" class="calibration-overlay"></svg>
+          <p id="camera-detail" aria-live="polite"></p>
+        </div>
+        <div class="camera-footer">
+          <dl>
+            <div>
+              <dt data-camera-copy="resolution">Resolution</dt>
+              <dd id="camera-resolution">—</dd>
+            </div>
+            <div>
+              <dt data-camera-copy="frameRate">Frame rate</dt>
+              <dd id="camera-rate">—</dd>
+            </div>
+          </dl>
+          <button id="camera-control" aria-describedby="camera-detail" type="button">
+            Start camera
+          </button>
+          <label id="camera-calibration-shape-label" class="camera-calibration-shape" hidden>
+            <span data-calibration-copy="shape">Edit shape</span>
+            <select id="camera-calibration-shape">
+              <option value="roi" data-calibration-copy="roi">Counting zone</option>
+              <option value="a" data-calibration-copy="a">Line A</option>
+              <option value="b" data-calibration-copy="b">Line B</option>
+              <option value="gesture_roi" data-calibration-copy="gesture_roi">Gesture zone</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <div class="access-content" aria-busy="true">
+        <p id="access-status" class="access-status" role="status" aria-live="polite"></p>
+        <button id="retry-access" class="secondary" type="button" data-i18n="retry" hidden>
+          Check again
+        </button>
+        <form id="login-form" method="post" hidden>
+          <label for="username" data-i18n="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="64"
+            required
+          />
+          <label for="password" data-i18n="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="256"
+            required
+          />
+          <button type="submit" data-i18n="signIn">Sign in</button>
+        </form>
+        <form id="enroll-form" method="post" autocomplete="off" hidden>
+          <label for="device-id" data-i18n="deviceId">Tablet ID</label>
+          <input
+            id="device-id"
+            name="device"
+            maxlength="36"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          />
+          <label for="enroll-code" data-i18n="code">Enrollment code</label>
+          <input
+            id="enroll-code"
+            name="code"
+            type="password"
+            autocomplete="one-time-code"
+            autocapitalize="none"
+            maxlength="32"
+            spellcheck="false"
+            required
+          />
+          <button type="submit" data-i18n="enroll">Enroll tablet</button>
+        </form>
+        <section id="session-panel" aria-labelledby="session-heading" hidden>
+          <h2 id="session-heading" data-i18n="session">Current session</h2>
+          <dl class="access-details">
+            <div>
+              <dt id="principal-label"></dt>
+              <dd id="principal-name"></dd>
+            </div>
+            <div>
+              <dt id="scope-label"></dt>
+              <dd id="principal-scope"></dd>
+            </div>
+            <div>
+              <dt data-i18n="expires">Expires</dt>
+              <dd id="session-expiry"></dd>
+            </div>
+            <div id="calibration-current" hidden>
+              <dt data-calibration-copy="active">Calibration revision</dt>
+              <dd id="calibration-current-version"></dd>
+            </div>
+          </dl>
+          <button id="logout" class="secondary" type="button" data-i18n="logout" hidden>
+            Sign out
+          </button>
+        </section>
+        <section id="device-admin" aria-labelledby="devices-heading" hidden>
+          <h2 id="devices-heading" data-i18n="devices">Tablet management</h2>
+          <form id="register-form" method="post">
+            <label for="device-label" data-i18n="deviceLabel">Tablet name</label>
+            <input id="device-label" name="label" maxlength="80" required />
+            <button type="submit" data-i18n="register">Register tablet</button>
+          </form>
+          <form id="find-form" method="post">
+            <label for="find-id" data-i18n="existing">Registered tablet ID</label>
+            <input id="find-id" name="device" maxlength="36" spellcheck="false" required />
+            <button class="secondary" type="submit" data-i18n="find">Find tablet</button>
+          </form>
+          <section id="selected-device" aria-labelledby="selected-name" hidden>
+            <h3 id="selected-name"></h3>
+            <p class="access-id">
+              <span data-i18n="deviceId">Tablet ID</span> · <code id="selected-id"></code>
+            </p>
+            <p id="revoked-state" data-i18n="revoked" hidden>Tablet revoked</p>
+            <p id="rotation-note" data-i18n="rotation">
+              A new code ends any existing session for this tablet.
+            </p>
+            <div id="device-actions" class="access-actions">
+              <button
+                id="calibrate-selected"
+                class="secondary"
+                type="button"
+                data-calibration-copy="open"
+              >
+                Open calibration
+              </button>
+              <button id="issue-code" type="button" data-i18n="issue">Issue enrollment code</button>
+              <button id="begin-revoke" class="secondary" type="button" data-i18n="revoke">
+                Revoke tablet
+              </button>
+            </div>
+            <div id="confirm-revoke" hidden>
+              <p data-i18n="revokePrompt">Revocation ends this tablet’s access permanently.</p>
+              <div class="access-actions">
+                <button id="revoke-device" type="button" data-i18n="confirmRevoke">
+                  Confirm revocation
+                </button>
+                <button id="cancel-revoke" class="secondary" type="button" data-i18n="cancel">
+                  Cancel
+                </button>
+              </div>
+            </div>
+            <div id="issued" class="issued" hidden>
+              <p data-i18n="handoff">
+                Enter this code and tablet ID on the tablet before the code expires.
+              </p>
+              <code id="issued-code"></code>
+              <p id="code-expiry"></p>
+              <div class="access-actions">
+                <button id="copy-device-id" class="secondary" type="button" data-i18n="copyId">
+                  Copy tablet ID
+                </button>
+                <button id="copy-enroll-code" class="secondary" type="button" data-i18n="copyCode">
+                  Copy enrollment code
+                </button>
+                <button id="hide-code" class="secondary" type="button" data-i18n="hideCode">
+                  Hide enrollment code
+                </button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+      <section
+        class="calibration-panel"
+        id="calibration-panel"
+        aria-labelledby="calibration-title"
+        hidden
+      >
+        <header class="calibration-header">
+          <h2 id="calibration-title" data-calibration-copy="title" tabindex="-1">
+            Camera calibration
+          </h2>
+          <a
+            id="calibration-tablet-link"
+            href="/kiosk?calibrate=1"
+            data-calibration-copy="onTablet"
+            hidden
+            >Calibrate on this tablet</a
+          >
+        </header>
+        <form id="calibration-device-form" class="calibration-device-form" method="post">
+          <label for="calibration-device" data-calibration-copy="device"
+            >Calibration tablet ID</label
+          >
+          <div class="calibration-actions">
+            <input
+              id="calibration-device"
+              maxlength="36"
+              spellcheck="false"
+              autocapitalize="none"
+              required
+            />
+            <button data-calibration-copy="open">Open calibration</button>
+          </div>
+        </form>
+        <p id="calibration-feedback" role="status" hidden></p>
+        <div id="calibration-workspace" hidden>
+          <div class="calibration-meta">
+            <p>
+              <span data-calibration-copy="revision">Published revision</span>
+              <strong id="calibration-version"></strong>
+            </p>
+            <p id="calibration-dirty" data-calibration-copy="draft" hidden>Unpublished changes</p>
+          </div>
+          <p id="calibration-guide"></p>
+          <div class="calibration-grid">
+            <div>
+              <div id="calibration-diagram" class="calibration-diagram">
+                <svg class="calibration-overlay" aria-label="Layout diagram"></svg>
+              </div>
+              <p id="calibration-directions" class="calibration-directions"></p>
+              <div class="calibration-actions">
+                <button
+                  id="calibration-preview"
+                  type="button"
+                  class="calibration-secondary"
+                ></button>
+                <button
+                  id="calibration-reset"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="reset"
+                >
+                  Reset layout
+                </button>
+                <button
+                  id="calibration-discard"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="discard"
+                >
+                  Discard changes
+                </button>
+              </div>
+            </div>
+            <div class="calibration-tools">
+              <label for="calibration-shape" data-calibration-copy="shape">Edit shape</label>
+              <select id="calibration-shape">
+                <option value="roi" data-calibration-copy="roi">Counting zone</option>
+                <option value="a" data-calibration-copy="a">Line A</option>
+                <option value="b" data-calibration-copy="b">Line B</option>
+                <option value="gesture_roi" data-calibration-copy="gesture_roi">
+                  Gesture zone
+                </option>
+              </select>
+              <div class="calibration-actions">
+                <button
+                  id="calibration-add"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="add"
+                >
+                  Add point
+                </button>
+                <button
+                  id="calibration-remove"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="remove"
+                >
+                  Remove point
+                </button>
+              </div>
+              <label for="calibration-order" data-calibration-copy="direction"
+                >Entry direction</label
+              >
+              <select id="calibration-order">
+                <option value="a_then_b" data-calibration-copy="ab">A to B</option>
+                <option value="b_then_a" data-calibration-copy="ba">B to A</option>
+              </select>
+              <label for="calibration-rotation" data-calibration-copy="orientation">Rotation</label>
+              <select id="calibration-rotation">
+                <option value="0">0°</option>
+                <option value="90">90°</option>
+                <option value="180">180°</option>
+                <option value="270">270°</option>
+              </select>
+              <label class="calibration-check"
+                ><input id="calibration-mirror" type="checkbox" /><span
+                  data-calibration-copy="mirror"
+                  >Mirror preview</span
+                ></label
+              >
+              <details>
+                <summary data-calibration-copy="settings">Calibration settings</summary>
+                <div class="calibration-fields">
+                  <label for="calibration-confidence" data-calibration-copy="confidence"
+                    >Detection confidence</label
+                  >
+                  <input
+                    id="calibration-confidence"
+                    type="number"
+                    min="0.01"
+                    max="1"
+                    step="0.01"
+                    data-spec="detection_confidence"
+                  />
+                  <label for="calibration-tracking" data-calibration-copy="tracking"
+                    >Tracking timeout (ms)</label
+                  >
+                  <input
+                    id="calibration-tracking"
+                    type="number"
+                    min="1"
+                    step="1"
+                    data-spec="tracking_timeout_ms"
+                  />
+                  <label for="calibration-crossing" data-calibration-copy="crossing"
+                    >Crossing timeout (ms)</label
+                  >
+                  <input
+                    id="calibration-crossing"
+                    type="number"
+                    min="2"
+                    step="1"
+                    data-spec="crossing_timeout_ms"
+                  />
+                  <label for="calibration-band" data-calibration-copy="band">Line hysteresis</label>
+                  <input
+                    id="calibration-band"
+                    type="number"
+                    min="0.001"
+                    max="0.499"
+                    step="0.001"
+                    data-spec="line_hysteresis"
+                  />
+                  <label class="calibration-check"
+                    ><input type="checkbox" data-overlay="roi" /><span
+                      data-calibration-copy="overlayRoi"
+                      >Show counting zone</span
+                    ></label
+                  >
+                  <label class="calibration-check"
+                    ><input type="checkbox" data-overlay="lines" /><span
+                      data-calibration-copy="overlayLines"
+                      >Show lines</span
+                    ></label
+                  >
+                  <label class="calibration-check"
+                    ><input type="checkbox" data-overlay="gesture_roi" /><span
+                      data-calibration-copy="overlayGesture"
+                      >Show gesture zone</span
+                    ></label
+                  >
+                </div>
+              </details>
+            </div>
+          </div>
+          <p id="calibration-error" aria-live="polite" hidden></p>
+          <div class="calibration-actions calibration-publish">
+            <button id="calibration-publish" type="button" data-calibration-copy="publish">
+              Publish calibration
+            </button>
+            <button
+              id="calibration-refresh"
+              type="button"
+              class="calibration-secondary"
+              data-calibration-copy="refresh"
+            >
+              Load latest revision
+            </button>
+          </div>
+          <details class="calibration-presets">
+            <summary data-calibration-copy="profiles">Named presets</summary>
+            <div class="calibration-fields">
+              <label for="calibration-profiles" data-calibration-copy="profile">Saved preset</label>
+              <select id="calibration-profiles"></select>
+              <label for="calibration-profile-name" data-calibration-copy="profileName"
+                >Preset name</label
+              >
+              <input id="calibration-profile-name" maxlength="64" />
+              <div class="calibration-actions">
+                <button
+                  id="calibration-load-preset"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="loadProfile"
+                >
+                  Load preset
+                </button>
+                <button
+                  id="calibration-create-preset"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="saveProfile"
+                >
+                  Create preset
+                </button>
+                <button
+                  id="calibration-update-preset"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="updateProfile"
+                >
+                  Update preset
+                </button>
+                <button
+                  id="calibration-delete-preset"
+                  type="button"
+                  class="calibration-secondary"
+                  data-calibration-copy="deleteProfile"
+                >
+                  Delete preset
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

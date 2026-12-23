@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WaveCounter</title>
+    <link rel="stylesheet" href="/assets/css/shell.css" />
+    <script type="module" src="/assets/js/shell.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          WaveCounter
+        </a>
+        <div class="language" hidden>
+          <label for="language" data-i18n="language">Language</label>
+          <select id="language" name="language">
+            <option value="en" lang="en">English</option>
+            <option value="tr" lang="tr">Türkçe</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="frame workspace" id="main" tabindex="-1">
+      <div class="intro">
+        <h1 data-i18n="title">Workspace overview</h1>
+        <p data-i18n="intro">Check the connection and availability of WaveCounter services.</p>
+      </div>
+
+      <section class="connection" aria-labelledby="connection-title">
+        <div>
+          <h2 id="connection-title" data-i18n="connection">Service connection</h2>
+          <div class="connection-result" role="status" data-state="idle">
+            <p class="connection-state">
+              <span class="indicator" aria-hidden="true"></span
+              ><span id="status-label">Connection unchecked</span>
+            </p>
+            <p id="status-detail">The health check has not started.</p>
+          </div>
+          <noscript><p>Enable JavaScript to check the connection.</p></noscript>
+        </div>
+        <button class="check-button" id="check" type="button" data-i18n="check" hidden>
+          Check connection
+        </button>
+      </section>
+
+      <section class="availability" aria-labelledby="availability-title">
+        <h2 id="availability-title" data-i18n="availability">Workspace availability</h2>
+        <dl>
+          <div class="availability-row">
+            <dt data-i18n="counting">People counting</dt>
+            <dd data-i18n="unavailable">Unavailable</dd>
+          </div>
+          <div class="availability-row">
+            <dt data-i18n="recording">Video recording</dt>
+            <dd data-i18n="unavailable">Unavailable</dd>
+          </div>
+        </dl>
+      </section>
+      <nav class="access-links" aria-label="WaveCounter">
+        <a href="/login" data-i18n="loginLink">Staff sign-in</a>
+        <a href="/kiosk" data-i18n="kioskLink">Tablet enrollment</a>
+      </nav>
+    </main>
+  </body>
+</html>

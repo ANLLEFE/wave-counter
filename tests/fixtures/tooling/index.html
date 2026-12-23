@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WaveCounter tooling fixture</title>
+  </head>
+  <body>
+    <output role="status">Loading module</output>
+    <script type="module">
+      import { toolingStatus } from "./status.js";
+
+      document.querySelector("output").textContent = toolingStatus;
+    </script>
+  </body>
+</html>

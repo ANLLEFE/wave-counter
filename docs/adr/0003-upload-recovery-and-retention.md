@@ -1,0 +1,13 @@
+# ADR 0003 — Upload recovery and configurable retention
+
+**Status.** Phase 1.6 technical decision. Retention values are proposed and require explicit owner approval. Applies to WC-013–WC-017 and WC-022–WC-023.
+
+## Upload decision
+
+Save allocates one UUID for immutable media and consent. Reconcile after a lost response through status or an exact retry. A status `404` is a point-in-time observation. Add an authenticated owning-device abandonment operation for explicitly discarding an uncertain save. A durable `abandoned` tombstone is the terminal negative acknowledgment. The operation can create it before any pending row exists. Reject a later publish or retry of that UUID. Serialize the abandonment and `ready` decisions at the authoritative database boundary. An upload already committed returns `RECORDING_ALREADY_COMMITTED`. Standard authorized deletion remains the separate action for saved media. An offline client may discard its local bytes but must show unknown server status until it reconciles. See [database](../contracts/database.md#transactions-and-storage-recovery), [API](../contracts/api.md#recordings) and [synchronization](../contracts/synchronization.md#interrupted-recording-saves).
+
+## Retention decision
+
+Configure retention by data class, with change audit, dry-run counts for rollout, bounded cleanup, and a reconciled restore process. Propose **30 days for saved video from finalization** and **365 days for anonymous raw counts from occurrence**. Neither value is active by default. Live recording requires an approved explicit video policy. Raw count pruning is disabled until both its window and the minimal UUID suppression policy are approved. Synthetic installations use explicit test settings. Operational/audit rows, correction records, enrollment/session rows, pending upload staging, backups and tombstones have separate lifecycle settings or approved cleanup policies. Recordings already finalized retain their existing expiry unless an authorized migration changes it. Audit each change and restrict access to policy settings.
+
+Prune raw counts in bounded transactions that first preserve only the UUID in a replay-suppression table. Return a terminal retired-event error for those IDs, including replay after restore. Device queues retain blocked items for explicit reconciliation. Keep used upload and pruned count IDs unavailable for reuse until an approved, tested replay horizon and restore strategy permits lifecycle changes. Retain only opaque IDs and necessary lifecycle metadata. Delay destructive retention until approved backup deletion and restore controls are in place. Storage quotas, temporary cleanup and earlier explicit authorized deletion remain separate controls.

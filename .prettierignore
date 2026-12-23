@@ -1,0 +1,14 @@
+.git/
+.tooling/
+.venv/
+artifacts/
+build/
+dist/
+node_modules/
+package-lock.json
+private/
+uploads/
+recordings/
+logs/
+secrets/
+personal-data/
